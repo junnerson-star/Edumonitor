@@ -42,8 +42,8 @@ void main() {
     expect(rows.first.deletedAt, isNull);
   });
 
-  test('schema version is 12', () {
-    expect(db.schemaVersion, 12);
+  test('schema version is 13', () {
+    expect(db.schemaVersion, 13);
   });
 
   test('insert and query curriculum hierarchy', () async {

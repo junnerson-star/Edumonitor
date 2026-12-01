@@ -521,6 +521,64 @@ class Attendances extends Table {
 // DATABASE DEFINITION
 // ==========================================
 
+// ==========================================
+// 10. SCHOOL & ACADEMIC CALENDAR (v13)
+// ==========================================
+
+class Schools extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text().withLength(min: 1, max: 200)();
+  TextColumn get npsn => text().nullable()();
+  TextColumn get address => text().nullable()();
+  TextColumn get contact => text().nullable()();
+  TextColumn get logoPath => text().nullable()();
+  TextColumn get headmasterName => text().nullable()();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+  DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
+  TextColumn get createdByDeviceId =>
+      text().withDefault(const Constant('local'))();
+  IntColumn get revision => integer().withDefault(const Constant(1))();
+  DateTimeColumn get deletedAt => dateTime().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+class AcademicYears extends Table {
+  TextColumn get id => text()();
+  TextColumn get label => text().withLength(min: 4, max: 20)();
+  DateTimeColumn get startDate => dateTime()();
+  DateTimeColumn get endDate => dateTime()();
+  BoolColumn get isActive => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+  DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
+  TextColumn get createdByDeviceId =>
+      text().withDefault(const Constant('local'))();
+  IntColumn get revision => integer().withDefault(const Constant(1))();
+  DateTimeColumn get deletedAt => dateTime().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+class AcademicPeriods extends Table {
+  TextColumn get id => text()();
+  TextColumn get academicYearId => text().references(AcademicYears, #id)();
+  TextColumn get label => text().withLength(min: 1, max: 50)();
+  DateTimeColumn get startDate => dateTime()();
+  DateTimeColumn get endDate => dateTime()();
+  BoolColumn get isActive => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+  DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
+  TextColumn get createdByDeviceId =>
+      text().withDefault(const Constant('local'))();
+  IntColumn get revision => integer().withDefault(const Constant(1))();
+  DateTimeColumn get deletedAt => dateTime().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
 @DriftDatabase(
   tables: [
     Students,
@@ -553,13 +611,16 @@ class Attendances extends Table {
     LearningObjectives,
     JournalEntries,
     Attendances,
+    Schools,
+    AcademicYears,
+    AcademicPeriods,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 12;
+  int get schemaVersion => 13;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
