@@ -11,6 +11,8 @@ import '../../export/presentation/export_providers.dart';
 import '../../sync/presentation/sync_screen.dart';
 import 'auto_backup_screen.dart';
 import 'settings_providers.dart';
+import '../../school/presentation/school_profile_screen.dart';
+import '../../school/presentation/academic_calendar_screen.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
@@ -163,6 +165,53 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          const Text(
+            'Data Sekolah',
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 8),
+          const Text('Identitas sekolah dan kalender akademik.'),
+          const SizedBox(height: 16),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.school, color: Colors.teal, size: 32),
+              title: const Text('Profil Sekolah'),
+              subtitle: const Text('Nama, NPSN, alamat, kepala sekolah'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const SchoolProfileScreen(),
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 8),
+          Card(
+            child: ListTile(
+              leading: const Icon(
+                Icons.calendar_month,
+                color: Colors.orange,
+                size: 32,
+              ),
+              title: const Text('Kalender Akademik'),
+              subtitle: const Text('Tahun ajaran dan periode (semester)'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const AcademicCalendarScreen(),
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 32),
+          const Divider(),
+          const SizedBox(height: 16),
           const Text(
             'Laporan & Ekspor',
             style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
